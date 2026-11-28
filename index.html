@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="Shift_JIS">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery AX-77</title>
+    <style>
+        /* 全体のリセットとシックな背景設定 */
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            color: #ffffff;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        /* 6×6 のグリッドレイアウト */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 画像カードのスタイル */
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-radius: 8px;
+            background-color: #1e1e1e;
+            border: 1px solid #2c2c2c;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            border-color: #00adb5;
+        }
+
+        /* 画像自体のエフェクト */
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* 拡大表示（ライトボックス）のスタイル */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 4px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.8);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox.show img {
+            transform: scale(1);
+        }
+
+        /* 前へ・次へボタン */
+        .lightbox-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 1px solid #555;
+            background-color: rgba(30, 30, 30, 0.85);
+            color: #ffffff;
+            font-size: 34px;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 1001;
+            transition: background-color 0.3s ease,
+                        border-color 0.3s ease,
+                        transform 0.3s ease;
+        }
+
+        .lightbox-btn:hover {
+            background-color: #00adb5;
+            border-color: #00adb5;
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .lightbox-prev {
+            left: 30px;
+        }
+
+        .lightbox-next {
+            right: 30px;
+        }
+
+        /* レスポンシブ対応（画面が狭いときは自動で調整） */
+        @media (max-width: 1024px) {
+            .gallery-container { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        @media (max-width: 600px) {
+            .gallery-container { grid-template-columns: repeat(2, 1fr); }
+
+            .lightbox-btn {
+                width: 44px;
+                height: 44px;
+                font-size: 28px;
+            }
+
+            .lightbox-prev {
+                left: 12px;
+            }
+
+            .lightbox-next {
+                right: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>PHOTO GALLERY</h1>
+
+    <div class="gallery-container">
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/1.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/2.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/3.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/4.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/5.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/6.png" alt="Photo"></div>
+
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/7.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/8.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/9.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/10.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/11.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/12.png" alt="Photo"></div>
+
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/13.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/14.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/15.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/16.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/17.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/18.png" alt="Photo"></div>
+
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/19.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/20.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/21.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/22.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/23.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/24.png" alt="Photo"></div>
+
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/25.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/26.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/27.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/28.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/29.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/30.png" alt="Photo"></div>
+
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/31.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/32.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/33.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/34.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/35.png" alt="Photo"></div>
+        <div class="gallery-item" onclick="openLightbox(this)"><img src="images/36.png" alt="Photo"></div>
+    </div>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-btn lightbox-prev"
+                onclick="prevImage(event)">&lt;</button>
+
+        <img id="lightbox-img" src="" alt="Enlarged Photo"
+             onclick="event.stopPropagation()">
+
+        <button class="lightbox-btn lightbox-next"
+                onclick="nextImage(event)">&gt;</button>
+    </div>
+
+    <script>
+        var currentIndex = 0;
+        var galleryImages = [];
+
+        window.onload = function() {
+            galleryImages = document.querySelectorAll('.gallery-item img');
+        };
+
+        // ライトボックスを開く関数
+        function openLightbox(element) {
+            var img = element.querySelector('img');
+            var lightbox = document.getElementById('lightbox');
+            var lightboxImg = document.getElementById('lightbox-img');
+
+            galleryImages = document.querySelectorAll('.gallery-item img');
+
+            for (var i = 0; i < galleryImages.length; i++) {
+                if (galleryImages[i] === img) {
+                    currentIndex = i;
+                    break;
+                }
+            }
+
+            lightboxImg.src = img.src;
+            lightbox.classList.add('show');
+        }
+
+        // ライトボックスを閉じる関数
+        function closeLightbox() {
+            var lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('show');
+        }
+
+        // 前の画像を表示する関数
+        function prevImage(event) {
+            event.stopPropagation();
+
+            if (galleryImages.length === 0) {
+                return;
+            }
+
+            currentIndex--;
+
+            if (currentIndex < 0) {
+                currentIndex = galleryImages.length - 1;
+            }
+
+            document.getElementById('lightbox-img').src =
+                galleryImages[currentIndex].src;
+        }
+
+        // 次の画像を表示する関数
+        function nextImage(event) {
+            event.stopPropagation();
+
+            if (galleryImages.length === 0) {
+                return;
+            }
+
+            currentIndex++;
+
+            if (currentIndex >= galleryImages.length) {
+                currentIndex = 0;
+            }
+
+            document.getElementById('lightbox-img').src =
+                galleryImages[currentIndex].src;
+        }
+
+        // キーボードでも操作できるようにする
+        document.addEventListener('keydown', function(event) {
+            var lightbox = document.getElementById('lightbox');
+
+            if (!lightbox.classList.contains('show')) {
+                return;
+            }
+
+            if (event.key === 'ArrowLeft') {
+                prevImage(event);
+            }
+
+            if (event.key === 'ArrowRight') {
+                nextImage(event);
+            }
+
+            if (event.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
